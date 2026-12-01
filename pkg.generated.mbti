@@ -48,10 +48,11 @@ pub fn Digest64::sum(Self) -> Bytes
 pub fn Digest64::sum64(Self) -> UInt64
 pub fn Digest64::write(Self, Bytes) -> Unit
 
+#derive(@debug.Debug)
 pub(all) struct UInt128 {
   hi : UInt64
   lo : UInt64
-} derive(@debug.Debug)
+}
 pub fn UInt128::to_repr(Self) -> @debug.Repr
 
 // Type aliases

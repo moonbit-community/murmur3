@@ -36,7 +36,7 @@ priv struct Digest {
 ///|
 /// Create a new digest with the specified buffer size
 fn Digest::new(buf_size : Int32) -> Digest {
-  { clen: 0, tail: Bytes::new(0), buf: FixedArray::make(buf_size, 0), }
+  { clen: 0, tail: b"", buf: FixedArray::make(buf_size, 0), }
 }
 
 ///|
@@ -91,6 +91,6 @@ fn[T : BMixer] Digest::write(self : Digest, bmixer : T, data : Bytes) -> Unit {
 /// Reset the digest to initial state
 fn[T : BMixer] Digest::reset(self : Digest, bmixer : T) -> Unit {
   self.clen = 0
-  self.tail = Bytes::new(0)
+  self.tail = b""
   bmixer.reset()
 }
